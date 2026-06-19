@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Airline Management System</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial;
+    }
+
+    body {
+      background-color: #f4f6f9;
+    }
+
+    /* ✅ NAVBAR */
+    .navbar {
+      background: teal;
+      color: white;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: white;
+      margin: 0 12px;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    .welcome {
+      font-weight: bold;
+    }
+
+    /* ✅ TITLE */
+    .title {
+      text-align: center;
+      margin: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      color: teal;
+    }
+
+    /* ✅ SEARCH FORM */
+    .search-box {
+      width: 500px;
+      margin: auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    select, input {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: teal;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: black;
+    }
+
+    /* ✅ SECTIONS (Profile / Trips) */
+    .section {
+      display: none;
+      width: 80%;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    table, th, td {
+      border: 1px solid gray;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .links a {
+      margin: 10px;
+      cursor: pointer;
+      color: teal;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ✅ NAVBAR -->
+  <div class="navbar">
+    <div class="nav-links">
+      <a onclick="showHome()">Home</a>
+      <a onclick="showProfile()">My Profile</a>
+      <a onclick="showTrips()">My Trips</a>
+      <a onclick="logout()">Logout</a>
+    </div>
+
+    <div class="welcome">
+      Welcome Passenger !!!
+    </div>
+  </div>
+
+  <!-- ✅ TITLE -->
+  <div class="title">Airline Management System</div>
+
+  <!-- ✅ SEARCH FORM -->
+  <div id="homeSection" class="search-box">
+    <h3>Search Flights</h3>
+
+    <select>
+      <option>Origin</option>
+      <option>Chennai</option>
+      <option>Delhi</option>
+      <option>Mumbai</option>
+    </select>
+
+    <select>
+      <option>Destination</option>
+      <option>Bangalore</option>
+      <option>Kolkata</option>
+      <option>Hyderabad</option>
+    </select>
+
+    <input type="date">
+
+    <input type="number" placeholder="No of Travellers">
+
+    <select>
+      <option>Class</option>
+      <option>Economy</option>
+      <option>Executive</option>
+      <option>Business</option>
+    </select>
+
+    <button>Search</button>
+  </div>
+
+  <!-- ✅ PROFILE SECTION -->
+  <div id="profileSection" class="section">
+    <h3>My Profile</h3>
+
+    <p>First Name: <input value="John"></p>
+    <p>Last Name: <input value="Doe"></p>
+    <p>Email: <input value="john@email.com"></p>
+
+    <button onclick="alert('Details Saved')">Save</button>
+  </div>
+
+  <!-- ✅ TRIPS SECTION -->
+  <div id="tripSection" class="section">
+    <h3>My Trips</h3>
+
+    <div class="links">
+      <a onclick="showTripTable('upcoming')">Upcoming</a>
+      <a onclick="showTripTable('cancelled')">Cancelled</a>
+      <a onclick="showTripTable('completed')">Completed</a>
+    </div>
+
+    <div id="tripTable"></div>
+  </div>
+
+  <!-- ✅ JS -->
+  <script>
+    function showHome() {
+      document.getElementById("homeSection").style.display = "block";
+      document.getElementById("profileSection").style.display = "none";
+      document.getElementById("tripSection").style.display = "none";
+    }
+
+    function showProfile() {
+      document.getElementById("homeSection").style.display = "none";
+      document.getElementById("profileSection").style.display = "block";
+      document.getElementById("tripSection").style.display = "none";
+    }
+
+    function showTrips() {
+      document.getElementById("homeSection").style.display = "none";
+      document.getElementById("profileSection").style.display = "none";
+      document.getElementById("tripSection").style.display = "block";
+    }
+
+    function logout() {
+      window.location.href = "login.html";
+    }
+
+    function showTripTable(type) {
+      let data = '';
+
+      if (type === "upcoming") {
+        data = `
+          <tr><th>Flight</th><th>Origin</th><th>Destination</th><th>Date</th><th>Price</th></tr>
+          <tr><td>AI101</td><td>Chennai</td><td>Delhi</td><td>10-07-2026</td><td>5000</td></tr>
+          <tr><td>AI202</td><td>Mumbai</td><td>Kolkata</td><td>12-07-2026</td><td>4500</td></tr>
+          <tr><td>AI303</td><td>Delhi</td><td>Bangalore</td><td>15-07-2026</td><td>6000</td></tr>
+        `;
+      }
+
+      if (type === "cancelled") {
+        data = `
+          <tr><th>Flight</th><th>Origin</th><th>Destination</th><th>Date</th><th>Price</th></tr>
+          <tr><td>AI111</td><td>Chennai</td><td>Mumbai</td><td>01-06-2026</td><td>4000</td></tr>
+          <tr><td>AI222</td><td>Delhi</td><td>Hyderabad</td><td>03-06-2026</td><td>3500</td></tr>
+          <tr><td>AI333</td><td>Kolkata</td><td>Chennai</td><td>05-06-2026</td><td>4200</td></tr>
+        `;
+      }
+
+      if (type === "completed") {
+        data = `
+          <tr><th>Flight</th><th>Origin</th><th>Destination</th><th>Date</th><th>Price</th></tr>
+          <tr><td>AI911</td><td>Bangalore</td><td>Delhi</td><td>20-05-2026</td><td>7000</td></tr>
+          <tr><td>AI922</td><td>Hyderabad</td><td>Mumbai</td><td>18-05-2026</td><td>5200</td></tr>
+          <tr><td>AI933</td><td>Chennai</td><td>Kolkata</td><td>15-05-2026</td><td>6100</td></tr>
+        `;
+      }
+
+      document.getElementById("tripTable").innerHTML =
+        `<table>${data}</table>`;
+    }
+
+    // Default load
+    showHome();
+  </script>
+
+</body>
+</html>
